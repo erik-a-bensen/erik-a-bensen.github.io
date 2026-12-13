@@ -1,0 +1,17 @@
+{{/*
+  Returns the publications and talks (events) whose `projects` front matter names the given project page,
+  newest first. Used by related_works.html (the list) and project_last_edited.html (the "Last updated" date).
+*/}}
+{{ $page := . }}
+{{ $related := slice }}
+{{ range where site.RegularPages "Type" "in" (slice "publications" "events") }}
+  {{ $candidate := . }}
+  {{ $matched := false }}
+  {{ range $candidate.Params.projects }}
+    {{ with site.GetPage (printf "projects/%s" .) }}
+      {{ if eq .RelPermalink $page.RelPermalink }}{{ $matched = true }}{{ end }}
+    {{ end }}
+  {{ end }}
+  {{ if $matched }}{{ $related = $related | append $candidate }}{{ end }}
+{{ end }}
+{{ return (sort $related "Date" "desc") }}

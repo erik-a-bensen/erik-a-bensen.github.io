@@ -1,0 +1,21 @@
+{{/*
+  Inline "Related Project(s): a, b" list for a publication or talk.
+  Params: page (the publication or talk), small (bool, smaller text), class (extra classes).
+  Projects are looked up under content/projects/<name>.
+*/}}
+{{ $page := .page }}
+{{ $related := slice }}
+{{ range $page.Params.projects }}
+  {{ with site.GetPage (printf "projects/%s" .) }}
+    {{ $related = $related | append . }}
+  {{ end }}
+{{ end }}
+{{ with $related }}
+<div class="{{ if $.small }}text-sm{{ end }} {{ $.class }} text-gray-700 dark:text-gray-300">
+  <span class="font-semibold">Related Project{{ if gt (len .) 1 }}s{{ end }}:</span>
+  {{ range $i, $p := . -}}
+    {{- if $i }}, {{ end -}}
+    <a class="text-primary-600 dark:text-primary-400 hover:underline" href="{{ $p.RelPermalink }}">{{ $p.Title }}</a>
+  {{- end }}
+</div>
+{{ end }}

@@ -1,0 +1,18 @@
+{{/*
+  "Last updated" line for a project page. Same markup as the theme's components/last-edited.html,
+  but the date is the latest of the project's own Lastmod and its related works' Lastmod,
+  so adding (or editing) a publication or talk that links to the project bumps the project's date.
+*/}}
+{{- $lastmod := .Lastmod -}}
+{{- range partialCached "functions/get_related_works.html" . .RelPermalink -}}
+  {{- if .Lastmod.After $lastmod }}{{ $lastmod = .Lastmod }}{{ end -}}
+{{- end -}}
+{{- if (.Params.show_date_updated | default true) | and $lastmod -}}
+  {{ $datetime := (time.Format "2006-01-02T15:04:05.000Z" $lastmod) }}
+  <time class="mt-12 mb-8 block text-xs text-gray-500 ltr:text-right rtl:text-left dark:text-gray-400" datetime="{{ $datetime }}">
+    <span>{{ T "last_updated" }}</span>
+    {{ $lastmod | time.Format (site.Params.hugoblox.locale.date_format | default ":date_long") -}}
+  </time>
+{{- else -}}
+  <div class="mt-16"></div>
+{{- end -}}

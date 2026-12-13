@@ -3,7 +3,7 @@ title: tmg-hmc
 date: 2025-12-15
 links:
   - type: site
-    url: https://github.com/erik-a-bensen/tmg_hmc
+    url: https://pypi.org/project/tmg-hmc/
 tags:
   - Python
   - Exact HMC

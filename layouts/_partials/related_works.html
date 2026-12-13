@@ -1,0 +1,19 @@
+{{/*
+  "Related Work(s)" list for a project page: the reverse of related_projects.html.
+  Lists every publication and talk (event) whose `projects` front matter names this project,
+  so the link only has to be declared once, on the publication or talk.
+  Params: page (the project), class (extra classes). Styled with `prose` to match the page body.
+*/}}
+{{ with partialCached "functions/get_related_works.html" .page .page.RelPermalink }}
+<section class="prose prose-slate dark:prose-invert {{ $.class }}">
+  <h3>Related Work{{ if gt (len .) 1 }}s{{ end }}</h3>
+  <ul>
+    {{ range . }}
+    <li>
+      <span class="text-gray-500 dark:text-gray-400">{{ if eq .Type "events" }}Talk{{ else }}Publication{{ end }}:</span>
+      <a class="text-primary-600 dark:text-primary-400 no-underline hover:underline" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </li>
+    {{ end }}
+  </ul>
+</section>
+{{ end }}

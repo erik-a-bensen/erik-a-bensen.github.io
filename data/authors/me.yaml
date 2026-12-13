@@ -20,8 +20,8 @@ bio: |
 affiliations:
   - name: Carnegie Mellon University
     url: https://www.cmu.edu/
-  # - name: STAMPS Research Center
-  #   url: https://www.cmu.edu/dietrich/statistics-datascience/stamps/
+  - name: Statistical Methods for the Physical Sciences (STAMPS) Research Center
+    url: https://www.cmu.edu/dietrich/statistics-datascience/stamps/
 
 links:
   - icon: at-symbol
@@ -224,7 +224,7 @@ teaching:
 
 
 ta:
-  - role: Teaching Assistant
+  - role: Head Teaching Assistant
     org: |
       36-650: Statistical Computing
       Master of Applied Data Science Program, Carnegie Mellon University
