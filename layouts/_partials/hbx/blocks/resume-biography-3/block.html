@@ -203,12 +203,21 @@
                 </div>
                 <div class="flex-1 flex-grow">
                   {{ $degree := .degree | default .area }}
-                  {{ $year := .year | default (cond .end (printf "%s - %s" ((time .start).Format "2006") ((time .end).Format "2006")) (printf "%s - Present" ((time .start).Format "2006"))) }}
+                  {{/* Show only the end year; with no end, "Expected <year>" from `expected`; an explicit `year` overrides both. */}}
+                  {{ $year := .year }}
+                  {{ if not $year }}
+                    {{ if .end }}
+                      {{ $year = (time .end).Format "2006" }}
+                    {{ else if .expected }}
+                      {{ $year = printf "Expected %s" ((time .expected).Format "2006") }}
+                    {{ else if .start }}
+                      {{ $year = printf "%s - Present" ((time .start).Format "2006") }}
+                    {{ end }}
+                  {{ end }}
                   <p class="text-xl sm:text-2xl lg:text-3xl font-bold text-gray-900 dark:text-white group-hover:text-primary-600 dark:group-hover:text-primary-400 transition-colors">
                     {{ $degree }}
                   </p>
-                  {{ with $year }}<p class="text-gray-600 dark:text-gray-400 font-medium mt-1">{{ . }}</p>{{ end }}
-                  <p class="text-gray-600 dark:text-gray-400 font-medium mt-1">{{ .institution }}</p>
+                  <p class="text-gray-600 dark:text-gray-400 font-medium mt-1">{{ .institution }}{{ with $year }}, {{ . }}{{ end }}</p>
                 </div>
               </div>
             </div>

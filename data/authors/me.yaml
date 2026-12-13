@@ -50,6 +50,7 @@ education:
     institution: Carnegie Mellon University
     start: 2023-08-01
     # end: 2019-06-30
+    expected: 2028-05-01
     summary: |
       Advisor: Dr. Mikael Kuusela\
       Thesis: Learning from Atmospheric Observations: from Spatial Discrepancy to Spatio-temporal Causal Inference
