@@ -163,8 +163,11 @@
           <span class="opacity-40">•</span>
           {{ end }}
           {{ if $showDate }}
-            <time class="hidden sm:inline whitespace-nowrap" datetime="{{ $item.Date.Format "2006-01-02" }}">
-              {{ $item.Date | time.Format (site.Params.hugoblox.locale.date_format | default "Jan 2, 2006") }}
+            {{/* Projects show their effective "last updated" date (see functions/get_project_lastmod.html); other items show their publish date. */}}
+            {{ $cardDate := $item.Date }}
+            {{ if eq $item.Type "projects" }}{{ $cardDate = partialCached "functions/get_project_lastmod.html" $item $item.RelPermalink }}{{ end }}
+            <time class="hidden sm:inline whitespace-nowrap" datetime="{{ $cardDate.Format "2006-01-02" }}">
+              {{ $cardDate | time.Format (site.Params.hugoblox.locale.date_format | default "Jan 2, 2006") }}
             </time>
           {{ end }}
           <!-- {{ if and $showDate $showReadTime }}

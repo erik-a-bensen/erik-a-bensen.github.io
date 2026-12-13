@@ -1,0 +1,11 @@
+{{/*
+  Returns a project's effective "last updated" date: the latest of its own Lastmod and the Lastmod
+  of its related works (publications and talks that link to it), so adding or editing a publication
+  or talk bumps the project's date.
+  Used by project_last_edited.html (project page) and views/card.html (project cards).
+*/}}
+{{- $lastmod := .Lastmod -}}
+{{- range partialCached "functions/get_related_works.html" . .RelPermalink -}}
+  {{- if .Lastmod.After $lastmod }}{{ $lastmod = .Lastmod }}{{ end -}}
+{{- end -}}
+{{- return $lastmod -}}
