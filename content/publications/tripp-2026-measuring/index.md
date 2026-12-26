@@ -10,7 +10,7 @@ authors:
 - Charles Edison Tripp
 - Jordan Perr-Sauer
 - Jamil Gafur
-- Amabarish Nag
+- Ambarish Nag
 - Avi Purkayastha
 - Sagi Zisman
 - Erik A Bensen

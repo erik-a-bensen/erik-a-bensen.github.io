@@ -1,5 +1,5 @@
 ---
-title: "Unfolding of High Dimensional Observables: A Statistical Perspective"
+title: "Unfolding of High Dimensional Observables"
 
 reading_time: false
 event: BIRS Workshop on High Dimensional Problems for Statistical Methods in Fundamental Physics Data Analyses 2026
@@ -13,7 +13,7 @@ address:
   # postcode: '94305'
   # country: Canada
 
-summary: In this talk we discuss OmniFold and how it relates to the classical Expectation Maximization algorithm and the role of regularization in solving this problem.
+summary: Presented at the BIRS Workshop on High Dimensional Problems for Statistical Methods in Fundamental Physics Data Analyses 2026.
 abstract: 
 
 # Talk start and end times.
@@ -27,8 +27,10 @@ publishDate: '2026-06-10T00:00:00Z'
 
 authors:
   - me
+  - Kyle Cormier
+  - Mikael Kuusela
 
-tags: []
+tags: [Invited Talk]
 
 # Is this a featured talk? (true/false)
 featured: false

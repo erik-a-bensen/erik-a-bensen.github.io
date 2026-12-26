@@ -26,7 +26,7 @@ publication_types:
 - article-journal
 
 # Publication name and optional abbreviated publication name.
-publication: '*arXiv preprint arXiv:2612.15752*'
+publication: '*arXiv preprint arXiv:2612.15752*. Submitted to *Annals of Applied Statistics*'
 publication_short: ''
 
 hugoblox:

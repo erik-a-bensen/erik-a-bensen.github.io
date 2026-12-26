@@ -2,7 +2,7 @@
 title: Neural Likelihood for Spatial Transport Error Models with Applications to Aerosol Parameter Constraints
 
 reading_time: false
-event: Conference on Stochastic Processes and their Applications 2026
+event: 45th Conference on Stochastic Processes and their Applications
 event_url: https://events.ces.scl.cornell.edu/event/spa2026/summary
 
 location: Cornell University
@@ -13,7 +13,7 @@ address:
   # postcode: '94305'
   # country: United States
 
-summary: 
+summary: Presented at the Machine Learning for Intractable Stochastic Processes topics session at the 45th Conference on Stochastic Processes and their Applications 2026.
 abstract: 'Complex simulators of physical processes are used increasingly often for scientific applications. We propose a novel spatiotemporal modeling framework that models spatial transport errors as random transport maps that capture spatial distortions. Our method generates plausible transport maps using convex Gaussian processes that preserve the spatial structure of the simulation. However, using this shape-constrained process results in a challenging likelihood-free inference problem, which we overcome using exact Hamiltonian Monte Carlo sampling and Neural likelihood techniques. We apply our methodology to the UKESM1 climate model and remotely sensed aerosol observations.'
 
 # Talk start and end times.
@@ -27,6 +27,9 @@ publishDate: '2026-06-15T00:00:00Z'
 
 authors:
   - me
+  - Victor Alejandro Sanchez
+  - Hamish Gordon
+  - Mikael Kuusela
 
 tags: []
 

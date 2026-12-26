@@ -37,6 +37,19 @@
         {{ end }}
       {{ end }}
 
+      {{/* Tag badges above the title, styled like the listing cards */}}
+      {{ with .GetTerms "tags" }}
+      <div class="{{ if $has_overlap_icon }}mt-12{{ else }}mt-2{{ end }} flex flex-wrap items-center gap-2">
+        {{ range . }}
+        <a href="{{ .RelPermalink }}">
+          <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-primary-100 text-primary-800 dark:bg-primary-900/40 dark:text-primary-300">
+            {{ .LinkTitle }}
+          </span>
+        </a>
+        {{ end }}
+      </div>
+      {{ end }}
+
       <h1 class="{{ if $has_overlap_icon }}mt-12{{ else }}mt-2{{ end }} text-4xl font-bold tracking-tight text-slate-900 dark:text-slate-100">
         {{/* Inline icon before title if specified */}}
         {{ if $cover }}
@@ -92,7 +105,7 @@
                    class="inline-block h-4 w-4 rounded-full border border-current" 
                    loading="lazy" />
             {{ end }}
-            <div>{{ $profile.title }}</div>
+            <div>{{ if $profile.has_data }}{{ $profile.title }}{{ else }}{{ $slug }}{{ end }}</div>
           </div>
           {{/* Add author note tooltip if available */}}
           {{- if isset $.Params "author_notes" -}}
